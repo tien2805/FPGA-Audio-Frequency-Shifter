@@ -31,7 +31,7 @@ def cordic_fixed_exact(x_in_q24, y_in_q24, phase_in_q24, n_iter=24):
     """
     Bit-exact Golden Model matching Verilog RTL CORDIC architecture:
     - 24 iterations (0 to 23)
-    - 27-bit internal accumulators (3 guard bits: 1 MSB overflow, 2 LSB precision)
+    - 32-bit internal accumulators (8 guard bits: 1 MSB dynamic range protection, 7 LSB fractional precision)
     - Output saturation clamping against integer overflow
     """
     # ArcTangent lookup table in Q1.31 integer format (24-bit + 8 guard bits)
@@ -42,9 +42,9 @@ def cordic_fixed_exact(x_in_q24, y_in_q24, phase_in_q24, n_iter=24):
         val = val & 0xFFFFFF
         return (val ^ 0x800000) - 0x800000
 
-    x = sign_ext24(x_in_q24) << 8  # Expand to 32-bit (add 8 LSB guard zeroes)
-    y = sign_ext24(y_in_q24) << 8
-    z = sign_ext24(phase_in_q24) << 8  # Expand angle to 32-bit (8 guard bits)
+    x = sign_ext24(x_in_q24) << 7  # Expand amplitude to 32-bit (1 MSB headroom + 7 LSB guard zeroes)
+    y = sign_ext24(y_in_q24) << 7
+    z = sign_ext24(phase_in_q24) << 8  # Expand angle to 32-bit Q1.31 (8 guard bits)
 
     POS_HALF_PI = 0x400000 << 8
     NEG_HALF_PI = -(0x400000 << 8)
@@ -71,9 +71,9 @@ def cordic_fixed_exact(x_in_q24, y_in_q24, phase_in_q24, n_iter=24):
             z_new = z + atan_table[i]
         x, y, z = x_new, y_new, z_new
 
-    # Strip 8 LSB guard bits and perform saturation clamping
-    x_out = x >> 8
-    y_out = y >> 8
+    # Strip 7 LSB guard bits and perform saturation clamping
+    x_out = x >> 7
+    y_out = y >> 7
 
     if x_out > 8388607: x_out = 8388607
     elif x_out < -8388608: x_out = -8388608

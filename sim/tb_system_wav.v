@@ -141,7 +141,7 @@ module tb_system_wav();
                 end
             end
 
-            // Wait for data to flush through the 16-stage CORDIC and FIFOs
+            // Wait for data to flush through the 24-stage CORDIC and FIFOs
             #100000;
             $fclose(fd_in);
             $fclose(fd_out);

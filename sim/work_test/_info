@@ -1,0 +1,310 @@
+m255
+K4
+z2
+!s11f vlog 2020.1 2020.02, Feb 28 2020
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/Users/nguye/.gemini/antigravity-ide/scratch/fpga-pitch-shifter/sim
+vasync_fifo
+Z1 !s110 1785061082
+!i10b 1
+!s100 0U;DWiRkzTQ^QO94<e^]m3
+Z2 !s11b Dg1SIo80bB@j0V0VzS_@n1
+IU9O]AdW?:<W?XD=iFd^3f3
+Z3 VDg1SIo80bB@j0V0VzS_@n1
+R0
+w1781594752
+8../rtl/async_fifo.v
+F../rtl/async_fifo.v
+!i122 0
+L0 3 101
+Z4 OV;L;2020.1;71
+r1
+!s85 0
+31
+Z5 !s108 1785061082.000000
+!s107 tb_system_wav.v|tb_demo.v|tb_corner_cases.v|tb_bug_regression.v|tb_audio_loopback.v|../rtl/pitch_shift_ctrl.v|../rtl/pitch_shifter_top.v|../rtl/phase_accumulator.v|../rtl/i2s_tx.v|../rtl/i2s_rx.v|../rtl/dc_remover.v|../rtl/cordic_core.v|../rtl/async_fifo.v|
+Z6 !s90 -work|work_test|../rtl/async_fifo.v|../rtl/cordic_core.v|../rtl/dc_remover.v|../rtl/i2s_rx.v|../rtl/i2s_tx.v|../rtl/phase_accumulator.v|../rtl/pitch_shifter_top.v|../rtl/pitch_shift_ctrl.v|tb_audio_loopback.v|tb_bug_regression.v|tb_corner_cases.v|tb_demo.v|tb_system_wav.v|
+!i113 1
+Z7 o-work work_test
+Z8 tCvgOpt 0
+vcordic_core
+R1
+!i10b 1
+!s100 VFnejRQSA?mE^=^6[6BHc2
+R2
+I79fI0zO:1B0jIeP7Kkf4d2
+R3
+R0
+w1785060983
+8../rtl/cordic_core.v
+F../rtl/cordic_core.v
+!i122 0
+L0 3 125
+R4
+r1
+!s85 0
+31
+R5
+Z9 !s107 tb_system_wav.v|tb_demo.v|tb_corner_cases.v|tb_bug_regression.v|tb_audio_loopback.v|../rtl/pitch_shift_ctrl.v|../rtl/pitch_shifter_top.v|../rtl/phase_accumulator.v|../rtl/i2s_tx.v|../rtl/i2s_rx.v|../rtl/dc_remover.v|../rtl/cordic_core.v|../rtl/async_fifo.v|
+R6
+!i113 1
+R7
+R8
+vdc_remover
+R1
+!i10b 1
+!s100 iMc2EooA9z7IZILiPh95O3
+R2
+IIOzgdQEW7MOc0]mc4IH]:2
+R3
+R0
+Z10 w1784085985
+8../rtl/dc_remover.v
+F../rtl/dc_remover.v
+!i122 0
+L0 3 46
+R4
+r1
+!s85 0
+31
+R5
+R9
+R6
+!i113 1
+R7
+R8
+vi2s_rx
+R1
+!i10b 1
+!s100 `iDVkPzAG0DBK3zQRzE5R0
+R2
+I66=<3;5XLQPZ5:Ua:H[kj1
+R3
+R0
+w1784086093
+8../rtl/i2s_rx.v
+F../rtl/i2s_rx.v
+!i122 0
+L0 3 56
+R4
+r1
+!s85 0
+31
+R5
+R9
+R6
+!i113 1
+R7
+R8
+vi2s_tx
+R1
+!i10b 1
+!s100 ?EfYU7GzU7HaYRQOQTh6f3
+R2
+IjOz=iDkZK`[hV5g49dkb?0
+R3
+R0
+w1784086096
+8../rtl/i2s_tx.v
+F../rtl/i2s_tx.v
+!i122 0
+L0 3 47
+R4
+r1
+!s85 0
+31
+R5
+R9
+R6
+!i113 1
+R7
+R8
+vphase_accumulator
+R1
+!i10b 1
+!s100 [jeL5WU[5LDSL1P4Bz[bX1
+R2
+I^1RWYh:gN0dB<CdYWkB:30
+R3
+R0
+w1781600162
+8../rtl/phase_accumulator.v
+F../rtl/phase_accumulator.v
+!i122 0
+L0 3 17
+R4
+r1
+!s85 0
+31
+R5
+R9
+R6
+!i113 1
+R7
+R8
+vpitch_shift_ctrl
+R1
+!i10b 1
+!s100 Yb>Il<U<CfO>E][[Wl75<2
+R2
+IeaG@U7EdW0?GgXYmcQMoz2
+R3
+R0
+w1785057278
+8../rtl/pitch_shift_ctrl.v
+F../rtl/pitch_shift_ctrl.v
+!i122 0
+L0 3 104
+R4
+r1
+!s85 0
+31
+R5
+R9
+R6
+!i113 1
+R7
+R8
+vpitch_shifter_top
+R1
+!i10b 1
+!s100 9n>fa]B3:9f]m6:`iS3GM0
+R2
+I]?oDb?^RmnRLidPVdSTmA2
+R3
+R0
+w1785057406
+8../rtl/pitch_shifter_top.v
+F../rtl/pitch_shifter_top.v
+!i122 0
+L0 17 155
+R4
+r1
+!s85 0
+31
+R5
+R9
+R6
+!i113 1
+R7
+R8
+vtb_audio_loopback
+R1
+!i10b 1
+!s100 ADA`n5giO70j5QcVc`7SS2
+R2
+I;31F[iU[?hl:[7m1RBOoe0
+R3
+R0
+w1784086103
+8tb_audio_loopback.v
+Ftb_audio_loopback.v
+!i122 0
+L0 3 244
+R4
+r1
+!s85 0
+31
+R5
+R9
+R6
+!i113 1
+R7
+R8
+vtb_bug_regression
+R1
+!i10b 1
+!s100 Yg<k4Kc_5j=MMY9=<BJe20
+R2
+I^0j:^ozE1j5M0[A73h?:a2
+R3
+R0
+R10
+8tb_bug_regression.v
+Ftb_bug_regression.v
+!i122 0
+L0 3 146
+R4
+r1
+!s85 0
+31
+R5
+R9
+R6
+!i113 1
+R7
+R8
+vtb_corner_cases
+R1
+!i10b 1
+!s100 aT`@_Km]Rf?TZ`fAUdZkN0
+R2
+I1k=`YKNlhU=F1gXgi=X;Y0
+R3
+R0
+w1785058285
+8tb_corner_cases.v
+Ftb_corner_cases.v
+!i122 0
+L0 10 133
+R4
+r1
+!s85 0
+31
+R5
+R9
+R6
+!i113 1
+R7
+R8
+vtb_demo
+R1
+!i10b 1
+!s100 A]YIJ]HV>Z6In<?a8C;2g2
+R2
+Im:cndb_;b<CcD5j]`A@S83
+R3
+R0
+w1784086164
+8tb_demo.v
+Ftb_demo.v
+!i122 0
+L0 9 156
+R4
+r1
+!s85 0
+31
+R5
+R9
+R6
+!i113 1
+R7
+R8
+vtb_system_wav
+R1
+!i10b 1
+!s100 9PjY9K>DXV?GD0lg5YjQc1
+R2
+I?_=keUA]h9Li]QHLn5EkL0
+R3
+R0
+w1781604420
+8tb_system_wav.v
+Ftb_system_wav.v
+!i122 0
+L0 3 155
+R4
+r1
+!s85 0
+31
+R5
+R9
+R6
+!i113 1
+R7
+R8

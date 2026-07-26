@@ -102,7 +102,7 @@ module tb_demo();
         $display("  Sample Rate   : 48000 Hz");
         $display("  Phase Step    : 0x%06h (~1000 Hz frequency shift)", PHASE_STEP);
         $display("  Expected Out  : DSB sidebands near 200, 500, 1500, 2200 Hz");
-        $display("  CORDIC Pipeline: 16 stages, ~18 clock latency");
+        $display("  CORDIC Pipeline: 24 stages (32-bit guard), 26 clock latency");
         $display("  DSP Blocks Used: 0 (pure shift-and-add)");
         $display("======================================================");
 

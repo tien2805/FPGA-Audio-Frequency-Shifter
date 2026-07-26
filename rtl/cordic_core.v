@@ -20,8 +20,8 @@ module cordic_core (
     wire signed [31:0] atan_table [0:23];
     assign atan_table[0]  = 32'sh20000000; // 45.000 deg
     assign atan_table[1]  = 32'sh12E4051E; // 26.565 deg
-    assign atan_table[2]  = 32'sh09DED28A; // 14.036 deg
-    assign atan_table[3]  = 32'sh051111A5; // 7.125 deg
+    assign atan_table[2]  = 32'sh09FB385B; // 14.036 deg
+    assign atan_table[3]  = 32'sh051111D4; // 7.125 deg
     assign atan_table[4]  = 32'sh028B0D43; // 3.576 deg
     assign atan_table[5]  = 32'sh0145D7E1; // 1.790 deg
     assign atan_table[6]  = 32'sh00A2F61E; // 0.895 deg
@@ -29,7 +29,7 @@ module cordic_core (
     assign atan_table[8]  = 32'sh0028BE53; // 0.224 deg
     assign atan_table[9]  = 32'sh00145F2F; // 0.112 deg
     assign atan_table[10] = 32'sh000A2F98; // 0.056 deg
-    assign atan_table[11] = 32'sh000517CD; // 0.028 deg
+    assign atan_table[11] = 32'sh000517CC; // 0.028 deg
     assign atan_table[12] = 32'sh00028BE6; // 0.014 deg
     assign atan_table[13] = 32'sh000145F3; // 0.007 deg
     assign atan_table[14] = 32'sh0000A2FA; // 0.003 deg
@@ -52,9 +52,14 @@ module cordic_core (
 
     integer i;
     
-    // Saturation protection wires after stripping 8 LSB guard bits
-    wire signed [31:0] x_unclamped = x[24] >>> 8;
-    wire signed [31:0] y_unclamped = y[24] >>> 8;
+    // Saturation protection wires after stripping 7 LSB guard bits (1 bit is MSB protection)
+    wire signed [31:0] x_unclamped = x[24] >>> 7;
+    wire signed [31:0] y_unclamped = y[24] >>> 7;
+
+    // Explicit signed extension wires for proper quadrant comparison and guard mapping
+    wire signed [31:0] phase_ext = {phase_in, 8'h00};
+    wire signed [31:0] x_ext     = {{1{x_in[23]}}, x_in, 7'h00};
+    wire signed [31:0] y_ext     = {{1{y_in[23]}}, y_in, 7'h00};
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
@@ -68,21 +73,21 @@ module cordic_core (
             y_out     <= 24'sd0;
             valid_out <= 1'b0;
         end else begin
-            // Stage 0: Input loading, Quadrant Pre-mapping & 8-bit Guard Extension (32-bit wide)
-            if (({phase_in, 8'h00}) > POS_HALF_PI) begin
-                x[0] <= -{x_in, 8'h00};
-                y[0] <= -{y_in, 8'h00};
-                z[0] <= {phase_in, 8'h00} + HALF_TURN;
+            // Stage 0: Input loading, Quadrant Pre-mapping & 8-bit Guard Extension (1 MSB + 7 LSB)
+            if (phase_ext > POS_HALF_PI) begin
+                x[0] <= -x_ext;
+                y[0] <= -y_ext;
+                z[0] <= phase_ext + HALF_TURN;
             end
-            else if (({phase_in, 8'h00}) < NEG_HALF_PI) begin
-                x[0] <= -{x_in, 8'h00};
-                y[0] <= -{y_in, 8'h00};
-                z[0] <= {phase_in, 8'h00} + HALF_TURN;
+            else if (phase_ext < NEG_HALF_PI) begin
+                x[0] <= -x_ext;
+                y[0] <= -y_ext;
+                z[0] <= phase_ext + HALF_TURN;
             end
             else begin
-                x[0] <= {x_in, 8'h00};
-                y[0] <= {y_in, 8'h00};
-                z[0] <= {phase_in, 8'h00};
+                x[0] <= x_ext;
+                y[0] <= y_ext;
+                z[0] <= phase_ext;
             end
             v[0] <= valid_in;
 
