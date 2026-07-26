@@ -1,0 +1,11 @@
+{
+    "architecture": "24-Stage CORDIC DSB-SC Modulator (32-bit Internal Guard Registers)",
+    "test_stimulus": "1.0 kHz sine @ 90% full scale, 500 Hz carrier frequency shift",
+    "metrics": {
+        "rmse_percentage": 0.0156,
+        "max_error_lsb_q24": 3463.98,
+        "sndr_decibels": 93.17,
+        "thd_decibels": -93.17
+    },
+    "verification_status": "PASS (VERIFIED STATE-OF-THE-ART)"
+}

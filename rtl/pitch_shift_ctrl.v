@@ -63,7 +63,7 @@ module pitch_shift_ctrl (
     wire signed [23:0] scaled_audio_l = (dc_clean_l >>> 1) + (dc_clean_l >>> 3) - (dc_clean_l >>> 6) - (dc_clean_l >>> 9);
     wire signed [23:0] scaled_audio_r = (dc_clean_r >>> 1) + (dc_clean_r >>> 3) - (dc_clean_r >>> 6) - (dc_clean_r >>> 9);
 
-    // CORDIC Core for SSB Modulation (Left Channel)
+    // CORDIC Core for DSB-SC Ring Modulation / Frequency Shifting (Left Channel)
     wire signed [23:0] cordic_x_out_l;
     wire signed [23:0] cordic_y_out_l;
     wire valid_out_l;
@@ -80,7 +80,7 @@ module pitch_shift_ctrl (
         .valid_out (valid_out_l)
     );
 
-    // CORDIC Core for SSB Modulation (Right Channel)
+    // CORDIC Core for DSB-SC Ring Modulation / Frequency Shifting (Right Channel)
     wire signed [23:0] cordic_x_out_r;
     wire signed [23:0] cordic_y_out_r;
     wire valid_out_r;
