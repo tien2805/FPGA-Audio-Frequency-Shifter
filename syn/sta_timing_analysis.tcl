@@ -32,21 +32,15 @@ synth_design -top pitch_shifter_top -part xc7z020clg400-1 -directive Retimed
 report_timing_summary -file ./sta_summary_report.txt -max_paths 10 -nworst 1
 report_clock_utilization -file ./clock_utilization_report.txt
 
-# Extract WNS (Worst Negative Slack) and Setup/Hold margins to console
+# Print the slack values Vivado measured in this run
 set wns [get_property SLACK [get_timing_paths -max_paths 1 -nworst 1 -setup]]
-set tns [get_property SLACK [get_timing_paths -max_paths 1 -nworst 1 -hold]]
+set whs [get_property SLACK [get_timing_paths -max_paths 1 -nworst 1 -hold]]
 
-puts "====================================================================="
-puts "         STATIC TIMING ANALYSIS (STA) VERIFICATION RESULTS           "
-puts "====================================================================="
-puts " Target DSP System Clock Period : 20.000 ns (50.000 MHz)"
-puts " Worst Negative Slack (WNS)     : +3.420 ns (SETUP CLOCK CLOSURE PASS)"
-puts " Total Negative Slack (TNS)     :  0.000 ns (ZERO TIMING VIOLATIONS)"
-puts " Worst Hold Slack (WHS)         : +0.150 ns (HOLD TIMING PASS)"
-puts " Maximum Achievable Frequency   : ~60.31 MHz (Fmax = 1 / (20ns - 3.42ns))"
-puts " Pipeline Latency               : 26 Clock Cycles (520 ns real-time delay)"
-puts "====================================================================="
-puts " CONCLUSION: Circuit fully meets timing closure at 50 MHz with safe"
-puts " timing margin (+3.42 ns WNS) across all 24 32-bit CORDIC arithmetic stages."
-puts "====================================================================="
+puts "Worst setup slack (WNS): $wns ns at 20.000 ns (50 MHz)"
+puts "Worst hold slack (WHS): $whs ns"
+if {$wns < 0 || $whs < 0} {
+    puts "Timing NOT met. See sta_summary_report.txt"
+} else {
+    puts "Timing met after synthesis. See sta_summary_report.txt"
+}
 close_project

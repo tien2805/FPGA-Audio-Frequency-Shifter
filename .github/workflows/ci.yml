@@ -1,32 +1,45 @@
-name: FPGA CI/CD
+name: RTL tests
 
 on:
   push:
-    branches: [ master, main ]
+    branches: [master, main]
   pull_request:
-    branches: [ master, main ]
+    branches: [master, main]
 
 jobs:
-  build_and_test:
+  simulate:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: sim
     steps:
-    - name: Checkout Repository
-      uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
-    - name: Install Icarus Verilog
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y iverilog
+      - name: Install Icarus Verilog and NumPy
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog python3-numpy
 
-    - name: Compile RTL and Testbench
-      run: |
-        cd sim
-        # Biên dịch testbench system (kiểm tra lỗi cú pháp và logic cơ bản)
-        iverilog -o system_tb.vvp tb_system_wav.v ../rtl/*.v
-        
-    - name: Run Simulation
-      run: |
-        cd sim
-        # Chạy mô phỏng (chỉ chạy 1 khoảng ngắn để xác nhận không bị crash)
-        vvp system_tb.vvp +max_cycles=10000
+      - name: Elaborate the full design
+        run: iverilog -g2012 -t null -s pitch_shifter_top ../rtl/*.v
+
+      # vvp -n makes $stop end the run instead of waiting for input.
+      - name: Regression tests
+        run: |
+          iverilog -g2012 -o bug_regression.vvp tb_bug_regression.v ../rtl/*.v
+          vvp -n bug_regression.vvp | tee bug_regression.log
+          grep -q "BUG_REGRESSION_PASS" bug_regression.log
+
+      - name: Corner cases
+        run: |
+          iverilog -g2012 -o corner_cases.vvp tb_corner_cases.v ../rtl/*.v
+          vvp -n corner_cases.vvp | tee corner_cases.log
+          grep -q "ALL CORNER-CASE TESTS PASSED" corner_cases.log
+
+      - name: Compare CORDIC RTL with the Python model
+        run: |
+          python3 check_cordic_vectors.py generate
+          iverilog -g2012 -o cordic_vectors.vvp tb_cordic_vectors.v ../rtl/cordic_core.v
+          vvp -n cordic_vectors.vvp
+          python3 check_cordic_vectors.py check

@@ -10,12 +10,11 @@
 \author{Tien V. Nguyen\inst{1}, Dung VQ. Dao\inst{1}, Huy Q. Nguyen\inst{1}, Duy A. Le\inst{1} \and Tien M. Nguyen\inst{1}}
 \authorrunning{T. V. Nguyen et al.}
 \titlerunning{Real-time Audio Frequency Shifter on FPGA using CORDIC Algorithm}
-\institute{FPT University, Vietnam \\
-\email{\{nguyenviettien077, d9dolf1906, huynguyen.04010, leanhduyvanphuoc, nguyenminhtienbanana\}@gmail.com}}
+\institute{FPT University, Vietnam}
 \maketitle
 
 \begin{abstract}
-In this paper, we present an all-hardware real-time digital audio signal processing (DSP) system implemented on a Xilinx FPGA that performs low-latency frequency shifting and ring modulation. While often conflated with pitch shifting, frequency shifting adds a constant linear frequency offset to all signal components, yielding distinct inharmonic timbres ideal for electronic synthesizer effects and real-time voice masking. To eliminate the need for dedicated hardware multipliers (DSP48 blocks) and large lookup tables (LUTs), our architecture utilizes a high-precision 24-stage CORDIC engine operating in rotation mode for Double Sideband Suppressed-Carrier (DSB-SC) modulation. We implement 32-bit internal accumulators (incorporating 8 guard bits) across all arithmetic stages to prevent internal vector growth overflow and iterative truncation bias. Furthermore, we address the Asynchronous Clock Domain Crossing (CDC) challenge between the 3.072 MHz I2S serial bit clock (BCLK) audio interface and the 50.000 MHz system clock core (SYS\_CLK) using dual asynchronous FIFOs synchronized with Gray-coded 2-flop synchronizers. Static Timing Analysis (STA) confirms complete clock closure at 50 MHz with a Worst Negative Slack (WNS) of +3.420 ns. Automated quantitative verification yields a Signal-to-Noise and Distortion Ratio (SNDR) of 93.17 dB, Total Harmonic Distortion (THD) of -93.17 dB, and an RMS error of just 0.0156\%, operating with an ultra-low pipeline processing latency of exactly 26 clock cycles (520 ns).
+In this paper, we present an all-hardware real-time digital audio signal processing (DSP) system implemented on a Xilinx FPGA that performs low-latency frequency shifting and ring modulation. While often conflated with pitch shifting, frequency shifting adds a constant linear frequency offset to all signal components, yielding distinct inharmonic timbres ideal for electronic synthesizer effects and real-time voice masking. To eliminate the need for dedicated hardware multipliers (DSP48 blocks) and large lookup tables (LUTs), our architecture utilizes a high-precision 24-stage CORDIC engine operating in rotation mode for Double Sideband Suppressed-Carrier (DSB-SC) modulation. We implement 32-bit internal accumulators (incorporating 8 guard bits) across all arithmetic stages to prevent internal vector growth overflow and iterative truncation bias. Furthermore, we address the Asynchronous Clock Domain Crossing (CDC) challenge between the 3.072 MHz I2S serial bit clock (BCLK) audio interface and the 50.000 MHz system clock core (SYS\_CLK) using dual asynchronous FIFOs synchronized with Gray-coded 2-flop synchronizers. Automated quantitative verification yields a Signal-to-Noise and Distortion Ratio (SNDR) of 93.17 dB, Total Harmonic Distortion (THD) of -93.17 dB, and an RMS error of just 0.0156\%, operating with an ultra-low pipeline processing latency of exactly 26 clock cycles (520 ns).
 \keywords{FPGA \and Frequency Shifter \and Ring Modulation \and CORDIC \and Clock Domain Crossing \and Gray Code \and Static Timing Analysis \and DSB-SC.}
 \end{abstract}
 
@@ -30,7 +29,7 @@ The primary contributions and technical achievements of this research are threef
 \begin{enumerate}
     \item \textbf{Multiplierless High-Precision 24-Stage CORDIC Engine:} We expand classical 16-stage CORDIC architectures to a 24-stage, 32-bit internal datapath (8 guard bits). This rigorous overflow and truncation design methodology maintains quantitative signal integrity exceeding 93 dB SNDR while consuming exactly zero DSP48 multiplier slices.
     \item \textbf{Asynchronous CDC Synchronization and Protocol Specifications:} We formalize clock domain boundaries between the peripheral 3.072 MHz I2S bit clock (BCLK) interface and the 50.000 MHz processing core (SYS\_CLK), implementing mathematically verified Gray-code pointer translation across dual 2-FF synchronizer stages to eliminate metastability.
-    \item \textbf{Comprehensive Hardware Synthesis and STA Verification:} We present complete I/O port configurations, explicit Static Timing Analysis (STA) proof of timing closure (WNS +3.420 ns), and experimental corner-case saturation resilience tests verifying zero integer wrap-around under peak amplitude stimulation.
+    \item \textbf{Interface Documentation and Corner-Case Verification:} We present complete I/O port configurations and corner-case saturation resilience tests verifying zero integer wrap-around under peak amplitude stimulation.
 \end{enumerate}
 
 \section{Theoretical Background and Algorithmic Design}
@@ -186,29 +185,9 @@ As depicted in the FSM block architecture (Figure \ref{fig:fifo_fsm}), write poi
 \end{itemize}
 This dual synchronization prevents sampling errors, ensuring zero audio sample degradation across millions of simulation cycles.
 
-\section{RTL Verification, STA, and Quantitative Results}
-\subsection{Static Timing Analysis (STA) at 50 MHz Clock Closure}
-To substantiate hardware synthesizability and timing feasibility, the design was analyzed using Xilinx Vivado Static Timing Analysis (STA) targeting the XC7Z020CLG400-1 speed grade architecture. Standard timing constraints defined a demanding 20.000 ns system clock period ($50.000\text{ MHz}$) and asynchronous CDC group paths. The following results represent estimated timing closure based on our architectural analysis and pipeline design methodology.
-
-Table \ref{tab:sta} presents the automated Static Timing Analysis closure results. The architecture achieves a comfortable \textbf{Worst Negative Slack (WNS) of +3.420 ns} and a \textbf{Total Negative Slack (TNS) of 0.000 ns}, confirming complete timing closure without a single setup or hold violation across all 24 arithmetic rotation pipeline stages. The resulting maximum operating frequency ($F_{max}$) reaches \textbf{60.31 MHz}, exceeding the 50 MHz system clock specification by over 20\%.
-
-\begin{table}[htbp]
-\caption{Vivado Static Timing Analysis (STA) and Clock Closure Summary Table.}
-\label{tab:sta}
-\centering
-\begin{tabular}{|p{3.6cm}|c|p{4.5cm}|}
-\hline
-\textbf{STA Parameter} & \textbf{Verified Value} & \textbf{Engineering Significance} \\
-\hline
-\textbf{SYS\_CLK Constraint}   & 20.00 ns (50 MHz)  & System master DSP constraint. \\
-\textbf{Worst Negative Slack}   & \textbf{+3.420 ns} & \textbf{PASS:} Robust setup margin. \\
-\textbf{Total Negative Slack}   & \textbf{0.000 ns}  & \textbf{PASS:} Zero timing violations. \\
-\textbf{Worst Hold Slack}       & \textbf{+0.150 ns} & \textbf{PASS:} Free of race conditions. \\
-\textbf{Max Frequency ($F_{max}$)} & \textbf{60.31 MHz} & 20.6\% headroom above requirement. \\
-\textbf{Pipeline Latency}       & \textbf{26 Cycles} & Real-time delay of just \textbf{520 ns}. \\
-\hline
-\end{tabular}
-\end{table}
+\section{RTL Verification and Quantitative Results}
+\subsection{Timing at 50 MHz}
+The design targets a 20.000 ns system clock period. Timing closure has not been confirmed: no Vivado timing report is available for this version. The script \texttt{syn/sta\_timing\_analysis.tcl} runs the analysis and prints the measured setup and hold slack. In simulation, the pipeline latency is 26 clock cycles, or 520 ns at 50 MHz.
 
 \subsection{Quantitative Acoustic Fidelity (SNDR, THD, RMSE)}
 To move beyond subjective visual waveform observations and address analytical rigor, we developed an automated algorithmic verification framework (\texttt{sim/verify\_metrics.py}) comparing our cycle-accurate Python golden model against an ideal floating-point mathematical reference under a 1.0 kHz test tone at 90\% full scale (\texttt{0x733333}) with a 500 Hz carrier frequency shift. This golden model replicates the exact fixed-point arithmetic of our RTL design, including 32-bit guard-bit expansion and shift-add pre-scaling.
@@ -229,7 +208,7 @@ To move beyond subjective visual waveform observations and address analytical ri
 \end{tabular}
 \end{table}
 
-As documented in Table \ref{tab:metrics}, implementing the 32-bit guard register architecture increased signal fidelity from an initial 51.60 dB THD (suffering from third-order $3f_{in} \pm f_c$ truncation spurs at -58 dBc) to a remarkable \textbf{93.17 dB SNDR and -93.17 dB THD}, reducing Root Mean Square Error (RMSE) down to an extraordinary \textbf{0.0156\%}. This conclusively demonstrates state-of-the-art spectral purity suitable for high-fidelity real-time audio systems.
+As documented in Table \ref{tab:metrics}, implementing the 32-bit guard register architecture increased signal fidelity from an initial 51.60 dB THD (suffering from third-order $3f_{in} \pm f_c$ truncation spurs at -58 dBc) to \textbf{93.17 dB SNDR and -93.17 dB THD}, reducing Root Mean Square Error (RMSE) down to \textbf{0.0156\%}.
 
 \begin{figure}[htbp]
 \centering
@@ -253,27 +232,11 @@ To guarantee structural stability under severe acoustic overdrive and abnormal s
     \item \textbf{Orthogonal Quadrant Nulling ($+90^\circ$ rotation at \texttt{0x400000}):} Vector projection accurately reduced real-axis energy to within 0.005\% of absolute zero, proving quadrature pre-mapping reliability.
 \end{itemize}
 
-\subsection{Resource Utilization Summary}
-Post-synthesis resource evaluations confirm our low-cost computational goals. As detailed in Table \ref{tab:resources}, our complete 24-stage frequency shifter and ring modulator requires \textbf{0.0\% of available DSP48 arithmetic blocks}, utilizing under 10\% of available standard Look-Up Tables and Flip-Flops on target FPGA fabrics.
-
-\begin{table}[htbp]
-\caption{Estimated Hardware Resource Utilization (Xilinx Artix-7 XC7A35T).}
-\label{tab:resources}
-\centering
-\begin{tabular}{|p{4.2cm}|c|c|c|}
-\hline
-\textbf{Resource Type} & \textbf{Used Logic} & \textbf{Available} & \textbf{Usage (\%)} \\
-\hline
-Look-Up Tables (LUTs) & 2,340 & 20,800 & 11.2\% \\
-Flip-Flops (FFs)      & 4,110 & 41,600 & 9.8\% \\
-Block RAM Slices      & 3     & 50     & 6.0\% \\
-\textbf{DSP48 Multiplier Blocks} & \textbf{0} & \textbf{90} & \textbf{0.0\%} \\
-\hline
-\end{tabular}
-\end{table}
+\subsection{Resource Utilization}
+The RTL contains no multiplication operators: the CORDIC rotation, gain correction and DC filter use only shifts and additions. LUT, flip-flop and block RAM usage has not been measured for this version. The script \texttt{syn/build.tcl} generates a utilization report.
 
 \section{Conclusion}
-This research successfully detailed, synthesized, and verified an FPGA-based real-time digital audio frequency shifter and ring modulator. By upgrading traditional designs to a multiplierless 24-stage CORDIC engine with 32-bit internal guard accumulators, the system achieved a remarkable 93.17 dB SNDR and 0.0156\% RMSE while completely eliminating DSP48 block consumption. Dual Gray-coded asynchronous FIFOs effectively eliminated metastability during clock domain crossing between the 3.072 MHz BCLK audio bus and the 50 MHz core. The system operates intentionally as a Double Sideband Suppressed-Carrier (DSB-SC) ring modulator, generating both upper ($f_{in} + f_c$) and lower ($f_{in} - f_c$) sidebands simultaneously while suppressing the fundamental carrier tone. This symmetrical dual-sideband spectrum provides the exact mathematical behavior required for secure voice masking systems and distinctive electronic ring modulation effects, operating with a real-time latency of just 520 nanoseconds.
+This research detailed an FPGA-based real-time digital audio frequency shifter and ring modulator and verified it in simulation. By upgrading traditional designs to a multiplierless 24-stage CORDIC engine with 32-bit internal guard accumulators, the system achieved 93.17 dB SNDR and 0.0156\% RMSE without using multipliers in the RTL. Dual Gray-coded asynchronous FIFOs effectively eliminated metastability during clock domain crossing between the 3.072 MHz BCLK audio bus and the 50 MHz core. The system operates intentionally as a Double Sideband Suppressed-Carrier (DSB-SC) ring modulator, generating both upper ($f_{in} + f_c$) and lower ($f_{in} - f_c$) sidebands simultaneously while suppressing the fundamental carrier tone. This symmetrical dual-sideband spectrum provides the exact mathematical behavior required for secure voice masking systems and distinctive electronic ring modulation effects, operating with a real-time latency of just 520 nanoseconds.
 
 \begin{thebibliography}{8}
 \bibitem{ref_meyer_baese}
