@@ -43,3 +43,25 @@ jobs:
           iverilog -g2012 -o cordic_vectors.vvp tb_cordic_vectors.v ../rtl/cordic_core.v
           vvp -n cordic_vectors.vvp
           python3 check_cordic_vectors.py check
+
+  synthesize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      # The version is pinned so the numbers match the README.
+      - name: Install Yosys
+        run: |
+          python3 -m venv "$RUNNER_TEMP/yosys"
+          "$RUNNER_TEMP/yosys/bin/pip" install yowasp-yosys==0.72.0.0.post1310
+
+      - name: Estimate resources and check that no DSP block or block RAM is used
+        run: |
+          "$RUNNER_TEMP/yosys/bin/yowasp-yosys" -q syn/yosys_stat.ys
+          {
+            echo "### Yosys resource estimate"
+            for f in yosys_top.txt yosys_cordic_core.txt; do
+              echo '```'; cat "$f"; echo '```'
+            done
+          } >> "$GITHUB_STEP_SUMMARY"

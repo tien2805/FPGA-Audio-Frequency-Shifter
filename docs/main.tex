@@ -233,7 +233,7 @@ To guarantee structural stability under severe acoustic overdrive and abnormal s
 \end{itemize}
 
 \subsection{Resource Utilization}
-The RTL contains no multiplication operators: the CORDIC rotation, gain correction and DC filter use only shifts and additions. LUT, flip-flop and block RAM usage has not been measured for this version. The script \texttt{syn/build.tcl} generates a utilization report.
+The RTL contains no multiplication operators: the CORDIC rotation, gain correction and DC filter use only shifts and additions. Yosys synthesis for Xilinx 7-series estimates 6,553 LUTs, 7,296 flip-flops, no DSP blocks and no block RAM. Usage after place and route has not been measured. The script \texttt{syn/build.tcl} generates a utilization report.
 
 \section{Conclusion}
 This research detailed an FPGA-based real-time digital audio frequency shifter and ring modulator and verified it in simulation. By upgrading traditional designs to a multiplierless 24-stage CORDIC engine with 32-bit internal guard accumulators, the system achieved 93.17 dB SNDR and 0.0156\% RMSE without using multipliers in the RTL. Dual Gray-coded asynchronous FIFOs effectively eliminated metastability during clock domain crossing between the 3.072 MHz BCLK audio bus and the 50 MHz core. The system operates intentionally as a Double Sideband Suppressed-Carrier (DSB-SC) ring modulator, generating both upper ($f_{in} + f_c$) and lower ($f_{in} - f_c$) sidebands simultaneously while suppressing the fundamental carrier tone. This symmetrical dual-sideband spectrum provides the exact mathematical behavior required for secure voice masking systems and distinctive electronic ring modulation effects, operating with a real-time latency of just 520 nanoseconds.

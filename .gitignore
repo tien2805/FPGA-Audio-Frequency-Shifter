@@ -49,3 +49,6 @@ desktop.ini
 
 # === Internal Planning (not for public) ===
 project_plan.md
+
+# === Yosys Reports ===
+yosys_*.txt

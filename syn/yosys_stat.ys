@@ -1,0 +1,19 @@
+# Resource estimate for a Xilinx 7-series part, using open-source Yosys.
+# Run from the repository root:
+#   pip install yowasp-yosys==0.72.0.0.post1310
+#   yowasp-yosys -q syn/yosys_stat.ys
+# This is a synthesis estimate only. It says nothing about timing.
+
+# One CORDIC core
+read_verilog rtl/*.v
+synth_xilinx -family xc7 -top cordic_core -flatten
+tee -o yosys_cordic_core.txt stat -tech xilinx
+design -reset
+
+# Full design
+read_verilog rtl/*.v
+synth_xilinx -family xc7 -top pitch_shifter_top -flatten
+tee -o yosys_top.txt stat -tech xilinx
+
+# Fail if a multiplier block or block RAM was inferred
+select -assert-none t:DSP48* t:RAMB*
