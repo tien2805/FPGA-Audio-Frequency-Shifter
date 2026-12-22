@@ -39,20 +39,7 @@ These numbers come from synthesis only, before place and route, so Vivado will r
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    in([I2S in]) --> rx["i2s_rx<br>bclk, 3.072 MHz"]
-    rx --> f1[["async_fifo<br>bclk to sys_clk"]]
-    step([tuning word]) --> phase
-    subgraph sys ["sys_clk, 50 MHz"]
-        dc["dc_remover<br>(left, right)"] --> gain[gain correction] --> cordic["cordic_core<br>(left, right)"]
-        phase[phase_accumulator] -- carrier phase --> cordic
-    end
-    f1 --> dc
-    cordic --> f2[["async_fifo<br>sys_clk to bclk"]]
-    f2 --> tx["i2s_tx<br>bclk, 3.072 MHz"]
-    tx --> out([I2S out])
-```
+<img src="docs/images/architecture.png" width="460" alt="Block diagram: I2S receiver, FIFO, DC remover, gain correction, CORDIC core driven by the phase accumulator, FIFO, I2S transmitter">
 
 | Module | Role |
 |---|---|
