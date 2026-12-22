@@ -31,6 +31,10 @@ sim/input.txt
 sim/input.wav
 sim/*.vcd
 sim/*.png
+sim/cordic_in.hex
+sim/cordic_out.hex
+sim/*.vvp
+sim/*.log
 
 # === OS Files ===
 Thumbs.db
@@ -45,3 +49,6 @@ desktop.ini
 
 # === Internal Planning (not for public) ===
 project_plan.md
+
+# === Yosys Reports ===
+yosys_*.txt

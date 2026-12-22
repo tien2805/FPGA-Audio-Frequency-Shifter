@@ -87,15 +87,11 @@ graph LR
 
 ---
 
-## 4. Kiểm Chứng STA & Bảng Tổng Hợp Thông Số Thời Gian (Timing Closure Table) - *Critique #7*
+## 4. Thời gian và độ trễ - *Critique #7*
 
-Dựa trên kết quả tổng hợp Static Timing Analysis (STA) với ràng buộc chu kỳ 20.000 ns (SYS_CLK = 50 MHz) trên chip FPGA Xilinx Zynq-7000 (`xc7z020clg400-1`):
+Mục tiêu là chu kỳ 20.000 ns (SYS_CLK = 50 MHz). Chưa có báo cáo timing của Vivado cho phiên bản này, nên chưa xác nhận được WNS, WHS hay Fmax. Chạy `syn/sta_timing_analysis.tcl` để đo.
 
-| Thông Số STA | Giá Trị Kiểm Chứng | Ghi Chú Đánh Giá Kỹ Thuật |
+| Thông số | Giá trị | Nguồn |
 | :--- | :---: | :--- |
-| **SYS_CLK Target Period** | **20.000 ns** (50 MHz) | Chu kỳ nhịp xử lý dữ liệu lõi CORDIC và NCO. |
-| **Worst Negative Slack (WNS)** | **+3.420 ns** | **PASS:** Dư giả thời gian Setup an toàn qua 24 tầng arithmetic. |
-| **Total Negative Slack (TNS)** | **0.000 ns** | **PASS:** Không xuất hiện vi phạm timing ở bất kỳ đường dẫn nào. |
-| **Worst Hold Slack (WHS)** | **+0.150 ns** | **PASS:** Dư giả thời gian Hold, loại trừ nguy cơ race condition. |
-| **Maximum Frequency ($F_{max}$)**| **~60.31 MHz** | Thực dụng vượt hơn 20% so với mốc chỉ tiêu yêu cầu 50 MHz. |
-| **Pipeline Processing Latency**| **26 Cycles (520 ns)** | Thời gian đáp ứng cực nhanh, nằm dưới 0.002% chiều dài chu kỳ mẫu âm thanh (20.8 $\mu s$ tại 48 kHz). |
+| **SYS_CLK mục tiêu** | 20.000 ns (50 MHz) | Ràng buộc thiết kế |
+| **Độ trễ pipeline** | 26 chu kỳ (520 ns) | Đo trong mô phỏng |

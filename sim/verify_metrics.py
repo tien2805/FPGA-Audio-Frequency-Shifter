@@ -130,7 +130,7 @@ def run_automated_verification():
     pass_rmse = rmse_pct < 0.05    # Error under 0.05%
     pass_thd  = thd_db < -68.0     # THD better than -68 dB
     pass_sndr = sndr_db > 65.0     # SNDR above 65 dB
-    overall_status = "PASS (VERIFIED STATE-OF-THE-ART)" if (pass_rmse and pass_thd and pass_sndr) else "FAIL"
+    overall_status = "PASS" if (pass_rmse and pass_thd and pass_sndr) else "FAIL"
     
     print(f"[METRIC 1] Root Mean Square Error (RMSE) : {rmse_pct:.4f}% (Threshold: < 0.05%) -> {'PASS' if pass_rmse else 'FAIL'}")
     print(f"[METRIC 2] Peak Truncation Error (LSB)   : {max_error_lsb:.2f} LSB (on 24-bit dynamic range)")
